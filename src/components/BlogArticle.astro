@@ -1,0 +1,66 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/data/siteConfig";
+import type { Article } from "@/data/articles";
+
+type Props = {
+  article: Article;
+};
+
+const { article } = Astro.props;
+const articleStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    author: { "@type": "Person", name: "Lahcen Aharouane" },
+    publisher: { "@type": "Organization", name: siteConfig.publisherName },
+    mainEntityOfPage: siteConfig.siteUrl + "/blog/" + article.slug + "/",
+  },
+];
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  seo={{
+    path: "/blog/" + article.slug,
+    seoTitle: article.title + " | " + siteConfig.name,
+    schemaType: "Article",
+    keywords: article.keywords,
+    updated: article.dateModified,
+  }}
+  structuredData={articleStructuredData}
+>
+  <article class="article-page">
+    <header class="article-hero">
+      <p>{article.category}</p>
+      <h1>{article.title}</h1>
+      <span>{article.description}</span>
+      <div>
+        <time datetime={article.datePublished}>{article.datePublished}</time>
+        <small>{article.readTime}</small>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="article-side">
+        <a class="article-side-link" href="/play/">Play Fishdom</a>
+        <a class="article-side-link" href="/games/">More Playgama games</a>
+        <a class="article-side-link" href="/how-to-play/">How to play</a>
+      </aside>
+
+      <div class="article-content">
+        {article.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            <p>{section.body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

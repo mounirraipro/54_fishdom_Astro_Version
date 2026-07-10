@@ -1,0 +1,35 @@
+export const siteConfig = {
+  name: "Fishdom",
+  tagline: "Eat smaller fish, avoid ocean hazards, and grow through a bright aquarium world.",
+  description:
+    "Play Fishdom online for free. Eat smaller fish, avoid bigger ocean threats, and enjoy instant aquarium-style browser play with no download.",
+  gameGenre: "fish growth survival game",
+  audience: "aquarium game fans, fish game players, casual survival players, families, and quick-break browser gamers",
+  contactEmail: "contact@fishdom.xyz",
+  siteUrl: "https://fishdom.xyz",
+  locale: "en_US",
+  language: "en",
+  themeColor: "#06b6d4",
+  defaultOgImage: "/fishdom-og.png",
+  socialHandle: "",
+  publisherName: "Fishdom",
+  sameAs: [] as string[],
+  gtmId: "GTM-N7WHPK37",
+  emitMetaKeywords: true,
+  topicKeywords: [
+    "Fishdom",
+    "Fishdom online",
+    "Fishdom game",
+    "play Fishdom",
+    "free fish game",
+    "aquarium game",
+    "eat smaller fish",
+    "online fish game",
+    "browser fish game",
+    "no download fish game",
+    "Playgama fish game",
+  ],
+  legalLastUpdated: "July 9, 2026",
+};
+
+export type SiteConfig = typeof siteConfig;

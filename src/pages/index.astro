@@ -1,0 +1,287 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles } from "@/data/articles";
+import { categories } from "@/data/gameData";
+import { externalGames } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+import { brandAccentClass } from "@/data/accentClasses";
+
+const recentPosts = articles.slice(0, 3);
+const mainGame = {
+  href: "/play/",
+  title: "Fishdom Online",
+  shortTitle: "Fishdom",
+  category: "Now playing",
+  thumbnail: "/fishdom-og.png",
+  accent: "#06b6d4",
+  accentClass: brandAccentClass,
+};
+const homeBentoGames = [
+  mainGame,
+  ...externalGames.map((game) => ({
+    href: "/games/" + game.slug + "/",
+    title: game.title,
+    shortTitle: game.shortTitle,
+    category: game.category,
+    thumbnail: game.thumbnail,
+    accent: game.accent,
+    accentClass: game.accentClass,
+  })),
+].slice(0, 8);
+const homeBentoLeft = homeBentoGames.slice(0, 4);
+const homeBentoRight = homeBentoGames.slice(4, 8);
+
+const planningCards = [
+  ["Targets", "#06b6d4", "Eat fish that are clearly smaller before chasing risky food."],
+  ["Space", "#2563eb", "Keep escape lanes open so bigger fish cannot pin you against the edge."],
+  ["Hazards", "#f97316", "Turn away early from hooks, nets, octopuses, and large sea creatures."],
+  ["Growth", "#22c55e", "Use each safe bite to unlock larger targets and longer runs."],
+];
+
+const faqItems = [
+  ["What is Fishdom?", "Fishdom is a free browser game page for aquarium-style fish play, using a Playgama fish-growth game as the main experience."],
+  ["What Playgama game is used?", "This site embeds Eat a smaller fish from Playgama because it is the closest available Playgama match for Fishdom's fish and aquarium identity."],
+  ["Is Fishdom free?", "Yes. Fishdom is free to play online with no download, no account, and no app install required."],
+  ["Can I play Fishdom on mobile?", "Yes. The site works in modern mobile, tablet, and desktop browsers with touch or keyboard controls."],
+  ["Does the site include more games?", "Yes. The Games section adds related Playgama fish, fishing, ocean, and casual puzzle games near the main experience."],
+];
+
+const homeStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: "Fishdom",
+    alternateName: ["Fishdom Online", "Eat a smaller fish", "Fishdom Game"],
+    url: siteConfig.siteUrl + "/",
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).href,
+    description: siteConfig.description,
+    applicationCategory: "Game",
+    gamePlatform: ["Web browser", "Desktop", "Mobile", "Tablet"],
+    genre: ["Fish game", "Aquarium game", "Survival game"],
+    operatingSystem: "Any modern browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.publisherName,
+      url: siteConfig.siteUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} structuredData={homeStructuredData}>
+  <section class="hero-play">
+    <div class="home-game-lobby">
+      <div class="game-bento-grid game-bento-grid-side" aria-label="Games you can play">
+        {homeBentoLeft.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="hero-game">
+        <iframe src="/game/index.html" title="Play Fishdom online" loading="eager"></iframe>
+      </div>
+      <div class="game-bento-grid game-bento-grid-side" aria-label="More games">
+        {homeBentoRight.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-main">
+        <p class="eyebrow">Instant ocean play</p>
+        <h1>Fishdom Online</h1>
+        <p>Play Fishdom free in your browser. Eat smaller fish, dodge bigger ocean threats, and grow through a colorful aquarium world with no download or account.</p>
+        <a class="text-link hero-note" href="/how-to-play/">Learn how it works</a>
+      </div>
+      <div class="hero-play-panel">
+        <div class="hero-panel-top">
+          <span>Ready in browser</span>
+          <strong>Open the reef.</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Full Screen</a>
+          <a class="secondary-action" href="/games/">More Games</a>
+        </div>
+        <dl class="stat-row">
+          <div><dt>Free</dt><dd>No install</dd></div>
+          <div><dt>{categories.length}</dt><dd>Guide paths</dd></div>
+          <div><dt>{articles.length}</dt><dd>Articles</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-search-intent">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">Eat and grow</p>
+        <h2>Choose safe targets before danger closes in.</h2>
+      </div>
+      <p>Fishdom-style play is easy to start, but every lane matters. Eat smaller fish, avoid hazards, and keep enough water around you to escape bigger threats.</p>
+    </div>
+    <div class="process-strip">
+      <article>
+        <span>Free</span>
+        <h3>Browser play</h3>
+        <p>Open <a href="/play/">Fishdom online</a> and start instantly. The game runs without an app store, installer, or sign-up flow.</p>
+      </article>
+      <article>
+        <span>Grow</span>
+        <h3>Fish size</h3>
+        <p>Eat smaller fish to become stronger. As your fish grows, new targets become safe and runs last longer.</p>
+      </article>
+      <article>
+        <span>Avoid</span>
+        <h3>Ocean hazards</h3>
+        <p>Hooks, nets, octopuses, and larger sea creatures pressure your route and reward early movement decisions.</p>
+      </article>
+      <article>
+        <span>Explore</span>
+        <h3>Helpful routes</h3>
+        <p>Use the <a href="/how-to-play/">how to play guide</a>, read <a href="/strategy/">Fishdom strategy</a>, or browse <a href="/games/">more games</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-section home-authority">
+    <div class="authority-panel">
+      <div class="home-section-head">
+        <p class="eyebrow">Aquarium context</p>
+        <h3>Simple movement with sharper survival decisions.</h3>
+        <p>
+          Keep <a class="site-identity-link" href="/"><strong>www.fishdom.xyz</strong></a> as your quick route back to free fish play, then use the guides to make each short session cleaner.
+        </p>
+      </div>
+      <div class="authority-links" aria-label="Fish game references">
+        <a href="https://en.wikipedia.org/wiki/Action_game" target="_blank" rel="noopener noreferrer">
+          <span>Reference</span>
+          <strong>Action game basics</strong>
+          <small>Understand how simple controls create active challenge.</small>
+        </a>
+        <a href="https://en.wikipedia.org/wiki/Survival_game" target="_blank" rel="noopener noreferrer">
+          <span>Reference</span>
+          <strong>Survival game context</strong>
+          <small>How hazards, risk, and progress shape a run.</small>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=fish+game+survival+tips" target="_blank" rel="noopener noreferrer">
+          <span>Videos</span>
+          <strong>Fish game tips</strong>
+          <small>Watch examples of movement and target choice.</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-worlds">
+    <div class="home-section-head">
+      <p class="eyebrow">Planning ideas</p>
+      <h3>Use a simple reef routine.</h3>
+      <p>Pick safe food, protect escape space, avoid hazards, and stop after a clean growth checkpoint.</p>
+    </div>
+    <div class="process-strip">
+      {planningCards.map(([name, color, text]) => (
+        <article style={"--accent:" + color}>
+          <span>{name}</span>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section home-process">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h3>Eat small. Dodge danger. Grow bigger.</h3>
+      </div>
+      <p>The game loop stays readable when every bite keeps you away from larger threats.</p>
+    </div>
+    <div class="process-strip">
+      <article><span>01</span><h3>Scan</h3><p>Read the water around you before chasing the next fish.</p></article>
+      <article><span>02</span><h3>Eat</h3><p>Catch smaller fish and build size without crossing dangerous lanes.</p></article>
+      <article><span>03</span><h3>Dodge</h3><p>Turn early from hooks, nets, octopuses, and bigger fish.</p></article>
+      <article><span>04</span><h3>Grow</h3><p>Use your new size to take better targets and extend the run.</p></article>
+    </div>
+  </section>
+
+  <section class="home-section home-blog">
+    <div class="blog-editorial">
+      <div class="home-section-head">
+        <p class="eyebrow">From the blog</p>
+        <h3>Sharper ocean sessions.</h3>
+        <p>Short reads about target choice, safer routes, aquarium game moods, and related Playgama picks.</p>
+        <a class="text-link" href="/blog/">Browse all articles</a>
+      </div>
+      <div class="blog-board">
+        <a class="editorial-card editorial-card-featured" href={"/blog/" + recentPosts[0].slug + "/"}>
+          <span>{recentPosts[0].category}</span>
+          <h3>{recentPosts[0].title}</h3>
+          <p>{recentPosts[0].description}</p>
+          <small>{recentPosts[0].readTime}</small>
+        </a>
+        <div class="article-rail">
+          {recentPosts.slice(1).map((post) => (
+            <a class="editorial-card editorial-card-row" href={"/blog/" + post.slug + "/"}>
+              <span>{post.category}</span>
+              <h3>{post.title}</h3>
+              <small>{post.readTime}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-faq">
+    <div class="home-section-head">
+      <p class="eyebrow">Quick answers</p>
+      <h3>Fishdom FAQ.</h3>
+    </div>
+    <div class="faq-grid">
+      {faqItems.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="home-section home-cta">
+    <div>
+      <p class="eyebrow">Ready to swim?</p>
+      <h3>Open Fishdom and start growing.</h3>
+    </div>
+    <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Fishdom</a>
+  </section>
+</BaseLayout>

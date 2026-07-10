@@ -1,0 +1,21 @@
+{
+  "name": "Fishdom",
+  "short_name": "Fishdom",
+  "description": "Play Fishdom online for free with no download.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#001827",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
